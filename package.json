@@ -1,0 +1,30 @@
+{
+  "name": "@trapez-project/archivar",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A logging member for Trapez rooms: joins openly, decrypts alongside everyone else, writes an immutable archive. Scaffold only — implementation follows Trapez M5.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/trapez-project/trapez-archivar.git"
+  },
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "start": "node --experimental-strip-types src/main.ts",
+    "docs-check": "python3 scripts/check-docs.py"
+  },
+  "dependencies": {
+    "@trapez-project/matrix-core": "github:trapez-project/trapez-matrix-core#main",
+    "matrix-js-sdk": "^45.4.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.19.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0"
+  }
+}

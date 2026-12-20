@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # Once a week, so a change in trapez-matrix-core that breaks Node
+    # consumers is noticed here even when nobody has touched this repository.
+    - cron: "17 5 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+env:
+  NODE_VERSION: "22"
+
+jobs:
+  # There is no code to test yet, so this checks the two things that can
+  # actually be wrong today: the documentation, and whether the shared
+  # library still runs in Node at all.
+  check:
+    name: Types, lint, docs and the library in Node
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      # Not `npm ci`: the shared library is a git dependency tracking main
+      # while Trapez is in M0–M2, and the point of this job is to find out
+      # whether *today's* main still works here.
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Run the placeholder, which imports the shared library
+        run: npm start
+
+      - name: Documentation
+        run: python3 scripts/check-docs.py --github
