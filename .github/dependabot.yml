@@ -1,15 +1,41 @@
 version: 2
+
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Berlin
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore"
+      include: scope
     groups:
       routine:
+        patterns: ["*"]
         update-types: [minor, patch]
-    open-pull-requests-limit: 5
+    ignore:
+      # TypeScript stops at 6 across all of Trapez: 7 is the rewritten
+      # compiler and typescript-eslint cannot read its API yet
+      # (typescript-eslint#10940). The other two repositories made the same
+      # call; three repositories disagreeing about the compiler would be
+      # worse than being one version behind.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
+      # The shared library is tracked from main, not bumped by a bot.
+      - dependency-name: "@trapez-project/matrix-core"
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Berlin
+    commit-message:
+      prefix: "chore"
+    groups:
+      actions:
+        patterns: ["*"]

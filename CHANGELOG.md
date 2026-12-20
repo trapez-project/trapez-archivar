@@ -17,6 +17,13 @@ All notable changes to the Trapez archivar are recorded here, in the format of
   unfinished, because the questions it asks have to be answered before any
   archiving code exists, not after.
 
+### Changed
+
+- **Dependabot leaves TypeScript on 6**, as the other two repositories do:
+  `typescript-eslint` cannot read the TypeScript 7 compiler API yet, and three
+  repositories disagreeing about the compiler would be worse than being one
+  version behind.
+
 ### Not added
 
 - Any archiving. Nothing here reads a room, and nothing writes an archive.
