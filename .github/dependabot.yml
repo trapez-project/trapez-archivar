@@ -26,6 +26,10 @@ updates:
         update-types: [version-update:semver-major]
       # The shared library is tracked from main, not bumped by a bot.
       - dependency-name: "@trapez-project/matrix-core"
+      # These types describe a Node version, and this service targets Node 22.
+      # Types ahead of the runtime let code compile that cannot run.
+      - dependency-name: "@types/node"
+        update-types: [version-update:semver-major]
 
   - package-ecosystem: github-actions
     directory: /
